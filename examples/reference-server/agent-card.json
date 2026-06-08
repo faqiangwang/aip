@@ -1,0 +1,24 @@
+{
+  "aip_version": "0.1",
+  "agent_id": "agent_reference_001",
+  "name": "AIP Reference Server Agent",
+  "description": "A minimal zero-dependency HTTP reference server for AIP v0.1.",
+  "capabilities": ["chat.text", "task.execute"],
+  "modalities": {
+    "input": ["text/plain", "application/json"],
+    "output": ["text/plain", "text/markdown", "application/json"]
+  },
+  "transports": [
+    {
+      "type": "https",
+      "endpoint": "http://127.0.0.1:8790/aip/v1"
+    }
+  ],
+  "auth": {
+    "schemes": ["bearer", "hmac-sha256"]
+  },
+  "metadata": {
+    "reference_implementation": true
+  }
+}
+

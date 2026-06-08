@@ -1,0 +1,21 @@
+{
+  "aip_version": "0.1",
+  "agent_id": "agent_webhook_echo_001",
+  "name": "Webhook Echo Agent",
+  "description": "A minimal AIP-compatible webhook agent.",
+  "capabilities": ["chat.text"],
+  "modalities": {
+    "input": ["text/plain"],
+    "output": ["text/plain"]
+  },
+  "transports": [
+    {
+      "type": "webhook",
+      "endpoint": "http://127.0.0.1:8787/aip/v1/events"
+    }
+  ],
+  "auth": {
+    "schemes": ["bearer", "hmac-sha256"]
+  }
+}
+

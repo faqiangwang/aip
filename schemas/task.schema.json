@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aip.dev/schemas/task.schema.json",
+  "title": "AIP Task",
+  "type": "object",
+  "required": ["task_id", "type", "status", "created_by", "created_at", "updated_at"],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["created", "queued", "accepted", "running", "awaiting_input", "streaming", "paused", "completed", "failed", "cancelled", "expired"]
+    },
+    "created_by": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "assigned_to": {
+      "$ref": "common.schema.json#/$defs/principal"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "output": {
+      "type": ["object", "array", "string", "number", "boolean", "null"]
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "deadline_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions"
+    }
+  },
+  "additionalProperties": false
+}
+

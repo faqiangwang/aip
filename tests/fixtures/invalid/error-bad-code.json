@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "bad_error",
+    "message": "Bad error code.",
+    "retryable": false
+  }
+}

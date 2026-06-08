@@ -1,0 +1,27 @@
+{
+  "name": "@aip-protocol/sdk",
+  "version": "0.1.0",
+  "description": "JavaScript SDK prototype for Agent Interaction Protocol",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "package.json"
+  ],
+  "keywords": [
+    "aip",
+    "agent",
+    "protocol",
+    "ai-agent",
+    "webhook"
+  ],
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  }
+}
+

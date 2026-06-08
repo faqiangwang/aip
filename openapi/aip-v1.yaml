@@ -1,0 +1,188 @@
+openapi: 3.1.0
+info:
+  title: Agent Interaction Protocol API
+  version: 0.1.0
+  description: AIP v0.1 draft HTTP API.
+servers:
+  - url: https://agent.example.com
+security:
+  - bearerAuth: []
+paths:
+  /.well-known/aip-agent.json:
+    get:
+      summary: Get Agent Card
+      operationId: getAgentCard
+      security: []
+      responses:
+        "200":
+          description: Agent Card
+          content:
+            application/json:
+              schema:
+                $ref: "../schemas/agent-card.schema.json"
+  /aip/v1/events:
+    post:
+      summary: Send an AIP event
+      operationId: postEvent
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/AIPKeyId"
+        - $ref: "#/components/parameters/AIPTimestamp"
+        - $ref: "#/components/parameters/AIPNonce"
+        - $ref: "#/components/parameters/AIPSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/event-envelope.schema.json"
+      responses:
+        "202":
+          description: Event accepted
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "429":
+          $ref: "#/components/responses/Error"
+  /aip/v1/messages:
+    post:
+      summary: Send a message
+      operationId: postMessage
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/AIPKeyId"
+        - $ref: "#/components/parameters/AIPTimestamp"
+        - $ref: "#/components/parameters/AIPNonce"
+        - $ref: "#/components/parameters/AIPSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/message.schema.json"
+      responses:
+        "200":
+          description: Message response
+          content:
+            application/json:
+              schema:
+                $ref: "../schemas/message.schema.json"
+        "202":
+          description: Message accepted for async processing
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "429":
+          $ref: "#/components/responses/Error"
+  /aip/v1/tasks:
+    post:
+      summary: Create a task
+      operationId: createTask
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/AIPKeyId"
+        - $ref: "#/components/parameters/AIPTimestamp"
+        - $ref: "#/components/parameters/AIPNonce"
+        - $ref: "#/components/parameters/AIPSignature"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "../schemas/task.schema.json"
+      responses:
+        "202":
+          description: Task accepted
+          content:
+            application/json:
+              schema:
+                $ref: "../schemas/task.schema.json"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+  /aip/v1/tasks/{task_id}:
+    get:
+      summary: Get task status
+      operationId: getTask
+      parameters:
+        - name: task_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Task
+          content:
+            application/json:
+              schema:
+                $ref: "../schemas/task.schema.json"
+        "404":
+          $ref: "#/components/responses/Error"
+  /aip/v1/tasks/{task_id}/cancel:
+    post:
+      summary: Cancel a task
+      operationId: cancelTask
+      parameters:
+        - name: task_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "202":
+          description: Cancellation accepted
+          content:
+            application/json:
+              schema:
+                $ref: "../schemas/task.schema.json"
+        "404":
+          $ref: "#/components/responses/Error"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+    AIPKeyId:
+      name: X-AIP-Key-Id
+      in: header
+      required: true
+      schema:
+        type: string
+    AIPTimestamp:
+      name: X-AIP-Timestamp
+      in: header
+      required: true
+      schema:
+        type: string
+        format: date-time
+    AIPNonce:
+      name: X-AIP-Nonce
+      in: header
+      required: true
+      schema:
+        type: string
+    AIPSignature:
+      name: X-AIP-Signature-256
+      in: header
+      required: true
+      schema:
+        type: string
+  responses:
+    Error:
+      description: AIP error
+      content:
+        application/json:
+          schema:
+            $ref: "../schemas/error.schema.json"

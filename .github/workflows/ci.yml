@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  conformance:
+    name: Conformance
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      - name: Run JavaScript conformance tests
+        run: node tests/conformance/run-node-tests.mjs
+
+      - name: Run Python conformance tests
+        run: python3 tests/conformance/run_python_tests.py
+
+      - name: Run schema checks
+        run: node tests/conformance/check-artifacts.mjs
+
+      - name: Run SDK import smoke tests
+        run: |
+          node tests/conformance/import-smoke.mjs
+          python3 tests/conformance/import_smoke.py
+
+      - name: Run release checks
+        run: node tests/conformance/check-release.mjs
+
+      - name: Run examples
+        run: |
+          node examples/echo-agent/echo.mjs
+          python3 examples/echo-agent/echo.py
