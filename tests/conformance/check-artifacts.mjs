@@ -47,6 +47,9 @@ function testRequiredFiles() {
     "docs/architecture.md",
     "docs/compatibility.md",
     "docs/faq.md",
+    "docs/assets/aip-architecture.svg",
+    "docs/assets/aip-run-screenshot.svg",
+    "scripts/generate_readme_assets.py",
     "tests/conformance/import-smoke.mjs",
     "tests/conformance/import_smoke.py",
     "tests/conformance/check-release.mjs",
@@ -108,7 +111,11 @@ function testExamples() {
     "examples/realtime-agent/frame-demo.mjs",
     "examples/reference-server/agent-card.json",
     "examples/reference-server/server.mjs",
-    "examples/reference-server/smoke-client.mjs"
+    "examples/reference-server/smoke-client.mjs",
+    "examples/multi-language/README.md",
+    "examples/multi-language/javascript/aip_client.mjs",
+    "examples/multi-language/python/aip_client.py",
+    "examples/multi-language/ruby/aip_client.rb"
   ].forEach(exists);
 }
 

@@ -54,6 +54,14 @@ python3 examples/research-agent/research.py
 node examples/realtime-agent/frame-demo.mjs
 ```
 
+## Run Multi-Language Demos
+
+```sh
+node examples/multi-language/javascript/aip_client.mjs
+python3 examples/multi-language/python/aip_client.py
+ruby examples/multi-language/ruby/aip_client.rb
+```
+
 ## Run Reference Server
 
 Start the server:

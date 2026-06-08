@@ -21,6 +21,8 @@ Current test coverage:
 - realtime frame utilities
 - Research Agent task example artifacts
 - HTTP reference server artifacts
+- multi-language AIP demo artifacts
+- README image assets
 - required repository artifacts
 - OpenAPI draft structure
 - SDK packaging metadata

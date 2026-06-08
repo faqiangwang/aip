@@ -35,3 +35,5 @@ Initial draft repository:
 - API reference documentation.
 - Roadmap, FAQ, compatibility matrix, and architecture documentation.
 - v0.1.0-draft release notes.
+- Detailed README with architecture and run screenshots.
+- Multi-language AIP demos for JavaScript, Python, and Ruby.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <rect width="1280" height="760" fill="#101620"/>
+  <rect x="42" y="42" width="1196" height="676" rx="14" fill="#0d1117" stroke="#30363d"/>
+  <circle cx="78" cy="76" r="8" fill="#ff5f56"/>
+  <circle cx="104" cy="76" r="8" fill="#ffbd2e"/>
+  <circle cx="130" cy="76" r="8" fill="#27c93f"/>
+  <text x="640" y="82" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="15" fill="#8b949e">AIP v0.1 draft - real local run summary</text>
+
+  <text x="72" y="130" font-family="Menlo, Consolas, monospace" font-size="18" fill="#58a6ff">$ node tests/conformance/run-node-tests.mjs</text>
+  <text x="92" y="166" font-family="Menlo, Consolas, monospace" font-size="17" fill="#3fb950">ok 1 - testSchemasExist</text>
+  <text x="92" y="196" font-family="Menlo, Consolas, monospace" font-size="17" fill="#3fb950">ok 8 - testSchemaFixtures</text>
+  <text x="92" y="226" font-family="Menlo, Consolas, monospace" font-size="17" fill="#3fb950">ok 16 - testAgentHandler</text>
+  <text x="92" y="256" font-family="Menlo, Consolas, monospace" font-size="17" fill="#a5d6ff">{ "implementation": "aip-js-sdk", "passed": 16, "failed": 0 }</text>
+
+  <text x="72" y="312" font-family="Menlo, Consolas, monospace" font-size="18" fill="#58a6ff">$ python3 tests/conformance/run_python_tests.py</text>
+  <text x="92" y="348" font-family="Menlo, Consolas, monospace" font-size="17" fill="#3fb950">ok 1 - test_agent_card_shape</text>
+  <text x="92" y="378" font-family="Menlo, Consolas, monospace" font-size="17" fill="#3fb950">ok 10 - test_realtime_frames</text>
+  <text x="92" y="408" font-family="Menlo, Consolas, monospace" font-size="17" fill="#3fb950">ok 11 - test_agent_handler</text>
+  <text x="92" y="438" font-family="Menlo, Consolas, monospace" font-size="17" fill="#a5d6ff">{ "implementation": "aip-python-sdk", "passed": 11, "failed": 0 }</text>
+
+  <text x="72" y="494" font-family="Menlo, Consolas, monospace" font-size="18" fill="#58a6ff">$ node examples/multi-language/javascript/aip_client.mjs</text>
+  <text x="92" y="530" font-family="Menlo, Consolas, monospace" font-size="17" fill="#d2a8ff">JavaScript agent received: Hello AIP from JavaScript</text>
+
+  <text x="72" y="586" font-family="Menlo, Consolas, monospace" font-size="18" fill="#58a6ff">$ python3 examples/multi-language/python/aip_client.py</text>
+  <text x="92" y="622" font-family="Menlo, Consolas, monospace" font-size="17" fill="#d2a8ff">Python agent received: Hello AIP from Python</text>
+
+  <text x="72" y="678" font-family="Menlo, Consolas, monospace" font-size="18" fill="#58a6ff">$ ruby examples/multi-language/ruby/aip_client.rb</text>
+  <text x="92" y="714" font-family="Menlo, Consolas, monospace" font-size="17" fill="#d2a8ff">Ruby agent received: Hello AIP from Ruby</text>
+</svg>
