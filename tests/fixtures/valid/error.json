@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "invalid_signature",
+    "message": "The request signature is invalid.",
+    "details": {},
+    "retryable": false
+  }
+}
+

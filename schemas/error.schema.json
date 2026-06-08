@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aip.dev/schemas/error.schema.json",
+  "title": "AIP Error",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "invalid_request",
+            "invalid_payload",
+            "invalid_signature",
+            "unauthorized",
+            "permission_denied",
+            "not_found",
+            "conflict",
+            "rate_limit_exceeded",
+            "quota_exceeded",
+            "unsupported_capability",
+            "unsupported_modality",
+            "task_timeout",
+            "task_cancelled",
+            "agent_unavailable",
+            "tool_call_failed",
+            "policy_violation",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

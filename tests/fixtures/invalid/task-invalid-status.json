@@ -1,0 +1,12 @@
+{
+  "task_id": "task_invalid_001",
+  "type": "fixture.task",
+  "status": "done",
+  "created_by": {
+    "type": "user",
+    "id": "user_fixture"
+  },
+  "created_at": "2026-04-26T10:30:00Z",
+  "updated_at": "2026-04-26T10:30:00Z"
+}
+

@@ -1,0 +1,30 @@
+{
+  "aip_version": "0.1",
+  "agent_id": "agent_research_001",
+  "name": "Research Agent",
+  "description": "A minimal long-task AIP agent that produces a cited markdown summary.",
+  "capabilities": ["chat.text", "task.execute", "citation.generate"],
+  "modalities": {
+    "input": ["text/plain", "application/json"],
+    "output": ["text/markdown", "application/json"]
+  },
+  "transports": [
+    {
+      "type": "https",
+      "endpoint": "https://example.com/aip/v1"
+    }
+  ],
+  "auth": {
+    "schemes": ["bearer", "hmac-sha256"]
+  },
+  "limits": {
+    "max_input_tokens": 16000,
+    "max_output_tokens": 8000,
+    "max_task_duration_seconds": 3600
+  },
+  "metadata": {
+    "framework": "aip-js-sdk",
+    "example": true
+  }
+}
+

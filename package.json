@@ -1,0 +1,22 @@
+{
+  "name": "aip-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent Interaction Protocol v0.1 draft",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/conformance/run-node-tests.mjs",
+    "test:conformance": "node tests/conformance/run-node-tests.mjs",
+    "test:python": "python3 tests/conformance/run_python_tests.py",
+    "test:imports": "node tests/conformance/import-smoke.mjs && python3 tests/conformance/import_smoke.py",
+    "check:artifacts": "node tests/conformance/check-artifacts.mjs",
+    "check:release": "node tests/conformance/check-release.mjs",
+    "check": "node tests/conformance/run-node-tests.mjs && python3 tests/conformance/run_python_tests.py && node tests/conformance/import-smoke.mjs && python3 tests/conformance/import_smoke.py && node tests/conformance/check-artifacts.mjs && node tests/conformance/check-release.mjs",
+    "example:echo": "node examples/echo-agent/echo.mjs",
+    "example:webhook": "node examples/webhook-agent/server.mjs",
+    "example:webhook:send": "node examples/webhook-agent/send-signed-message.mjs",
+    "example:reference": "node examples/reference-server/server.mjs",
+    "example:reference:smoke": "node examples/reference-server/smoke-client.mjs"
+  },
+  "license": "Apache-2.0"
+}

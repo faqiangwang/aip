@@ -1,0 +1,15 @@
+{
+  "message_id": "msg_fixture_001",
+  "conversation_id": "conv_fixture_001",
+  "role": "user",
+  "content": [
+    {
+      "type": "text/plain",
+      "text": "Hello fixture"
+    }
+  ],
+  "metadata": {
+    "data_classification": "public"
+  }
+}
+

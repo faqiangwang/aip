@@ -1,0 +1,19 @@
+{
+  "task_id": "task_fixture_001",
+  "type": "fixture.task",
+  "status": "created",
+  "created_by": {
+    "type": "user",
+    "id": "user_fixture"
+  },
+  "assigned_to": {
+    "type": "agent",
+    "id": "agent_fixture_001"
+  },
+  "input": {
+    "topic": "fixture"
+  },
+  "created_at": "2026-04-26T10:30:00Z",
+  "updated_at": "2026-04-26T10:30:00Z"
+}
+

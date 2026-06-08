@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aip.dev/schemas/message.schema.json",
+  "title": "AIP Message",
+  "type": "object",
+  "required": ["message_id", "role", "content"],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conversation_id": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": ["system", "user", "agent", "tool", "platform"]
+    },
+    "content": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/contentPart"
+      },
+      "minItems": 1
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "extensions": {
+      "$ref": "common.schema.json#/$defs/extensions"
+    }
+  },
+  "additionalProperties": false
+}
+

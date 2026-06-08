@@ -1,0 +1,19 @@
+{
+  "aip_version": "0.1",
+  "name": "Invalid Agent",
+  "capabilities": ["chat.text"],
+  "modalities": {
+    "input": ["text/plain"],
+    "output": ["text/plain"]
+  },
+  "transports": [
+    {
+      "type": "https",
+      "endpoint": "https://agent.example.com/aip/v1"
+    }
+  ],
+  "auth": {
+    "schemes": ["bearer"]
+  }
+}
+
