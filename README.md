@@ -17,7 +17,6 @@ openapi/     HTTP API definition.
 sdks/        SDK prototypes.
 examples/    Example AIP agents.
 tests/       Conformance tests.
-outputs/     Planning and review documents.
 ```
 
 ## Documentation

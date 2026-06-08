@@ -90,10 +90,7 @@ function testSpecs() {
     "specs/AIP-SPEC.md",
     "specs/AIP-SECURITY.md",
     "specs/AIP-COMPLIANCE.md",
-    "specs/AIP-TRANSPORT.md",
-    "outputs/AIP-Core-Spec-v0.1.md",
-    "outputs/AIP-Threat-Model-v0.1.md",
-    "outputs/AIP-Compliance-Guide-v0.1.md"
+    "specs/AIP-TRANSPORT.md"
   ].forEach(exists);
 }
 
