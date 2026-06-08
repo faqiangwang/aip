@@ -37,3 +37,7 @@ Initial draft repository:
 - v0.1.0-draft release notes.
 - Detailed README with architecture and run screenshots.
 - Multi-language AIP demos for JavaScript, Python, and Ruby.
+- Production-oriented Node.js reference server with signed task reads, idempotent POST replay, file-backed task state, audit log, request limits, stricter JSON handling, server timeouts, and graceful shutdown.
+- Dockerfile and Docker Compose example for the Node reference server.
+- Automated smoke test for the production-oriented Node reference server.
+- Production readiness checklist and deployment documentation.

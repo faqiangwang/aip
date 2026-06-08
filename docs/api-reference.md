@@ -4,7 +4,7 @@ AIP v0.1 HTTP API draft.
 
 ## Authentication
 
-Write endpoints use:
+Signed endpoints use:
 
 ```http
 Authorization: Bearer <api_key>
@@ -12,6 +12,11 @@ X-AIP-Key-Id: <key_id>
 X-AIP-Timestamp: <iso8601>
 X-AIP-Nonce: <nonce>
 X-AIP-Signature-256: sha256=<signature>
+```
+
+Signed POST endpoints also require:
+
+```http
 Idempotency-Key: <idempotency_key>
 ```
 
@@ -105,11 +110,12 @@ Responses:
 
 ## GET /aip/v1/tasks/{task_id}
 
-Returns task status.
+Returns task status. This endpoint is signed because task state can contain sensitive workflow metadata.
 
 Responses:
 
 - `200`: task
+- `401`: invalid authentication or signature
 - `404`: task not found
 
 ## POST /aip/v1/tasks/{task_id}/cancel
@@ -119,6 +125,7 @@ Requests task cancellation.
 Responses:
 
 - `202`: cancellation accepted
+- `401`: invalid authentication or signature
 - `404`: task not found
 - `409`: task cannot transition to cancelled
 
@@ -134,4 +141,3 @@ Responses:
   }
 }
 ```
-

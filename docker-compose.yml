@@ -1,0 +1,34 @@
+services:
+  aip-reference-node:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aip-reference-node:local
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "8791"
+      DATA_DIR: /var/lib/aip-reference-node
+      AIP_API_KEY: ${AIP_API_KEY:?Set AIP_API_KEY}
+      AIP_KEY_ID: ${AIP_KEY_ID:?Set AIP_KEY_ID}
+      AIP_SECRET: ${AIP_SECRET:?Set AIP_SECRET}
+      MAX_BODY_BYTES: ${MAX_BODY_BYTES:-1048576}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-60}
+      NONCE_TTL_SECONDS: ${NONCE_TTL_SECONDS:-300}
+      SIGNATURE_WINDOW_SECONDS: ${SIGNATURE_WINDOW_SECONDS:-300}
+    ports:
+      - "${AIP_PORT:-8791}:8791"
+    volumes:
+      - aip-reference-node-data:/var/lib/aip-reference-node
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  aip-reference-node-data:

@@ -169,6 +169,40 @@ def test_signed_request_verification() -> None:
     assert replayed["ok"] is False
     assert replayed["code"] == "invalid_signature"
 
+    replay_safety_store = NonceStore()
+    replay_safe_headers = create_signed_headers(
+        api_key="api_test",
+        key_id="key_test",
+        secret="secret_test",
+        method="POST",
+        path="/aip/v1/events",
+        raw_body=raw_body,
+        timestamp="2026-04-26T10:30:00Z",
+        nonce="nonce_replay_safe",
+        idempotency_key="idem_replay_safe",
+    )
+    bad_signature_with_store = verify_signed_request(
+        method="POST",
+        path="/aip/v1/events",
+        headers={**replay_safe_headers, "X-AIP-Signature-256": "sha256=bad"},
+        raw_body=raw_body,
+        secret="secret_test",
+        nonce_store=replay_safety_store,
+        now=datetime.fromisoformat("2026-04-26T10:30:01+00:00"),
+    )
+    assert bad_signature_with_store["ok"] is False
+
+    good_after_bad_signature = verify_signed_request(
+        method="POST",
+        path="/aip/v1/events",
+        headers=replay_safe_headers,
+        raw_body=raw_body,
+        secret="secret_test",
+        nonce_store=replay_safety_store,
+        now=datetime.fromisoformat("2026-04-26T10:30:02+00:00"),
+    )
+    assert good_after_bad_signature["ok"] is True
+
 
 def test_task_transitions() -> None:
     assert can_transition_task("created", "queued") is True

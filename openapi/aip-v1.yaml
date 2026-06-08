@@ -113,6 +113,10 @@ paths:
           required: true
           schema:
             type: string
+        - $ref: "#/components/parameters/AIPKeyId"
+        - $ref: "#/components/parameters/AIPTimestamp"
+        - $ref: "#/components/parameters/AIPNonce"
+        - $ref: "#/components/parameters/AIPSignature"
       responses:
         "200":
           description: Task
@@ -120,6 +124,10 @@ paths:
             application/json:
               schema:
                 $ref: "../schemas/task.schema.json"
+        "401":
+          $ref: "#/components/responses/Error"
+        "429":
+          $ref: "#/components/responses/Error"
         "404":
           $ref: "#/components/responses/Error"
   /aip/v1/tasks/{task_id}/cancel:
@@ -133,6 +141,10 @@ paths:
           schema:
             type: string
         - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/AIPKeyId"
+        - $ref: "#/components/parameters/AIPTimestamp"
+        - $ref: "#/components/parameters/AIPNonce"
+        - $ref: "#/components/parameters/AIPSignature"
       responses:
         "202":
           description: Cancellation accepted
@@ -140,6 +152,10 @@ paths:
             application/json:
               schema:
                 $ref: "../schemas/task.schema.json"
+        "401":
+          $ref: "#/components/responses/Error"
+        "429":
+          $ref: "#/components/responses/Error"
         "404":
           $ref: "#/components/responses/Error"
 components:

@@ -8,6 +8,7 @@ const expectedExports = [
   "buildWebSocketUrl",
   "createHeartbeatEvent",
   "createSignedHeaders",
+  "createSchemaValidator",
   "decodeEventFrame",
   "encodeEventFrame",
   "signRequest",
@@ -30,4 +31,3 @@ console.log(JSON.stringify({
   passed: expectedExports.length,
   failed: 0
 }, null, 2));
-

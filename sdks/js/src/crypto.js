@@ -126,14 +126,6 @@ export function verifySignedRequest({
     };
   }
 
-  if (nonceStore && !nonceStore.checkAndStore(nonce, now.getTime())) {
-    return {
-      ok: false,
-      code: "invalid_signature",
-      message: "AIP nonce has already been used."
-    };
-  }
-
   const valid = verifySignature({
     method,
     path,
@@ -149,6 +141,14 @@ export function verifySignedRequest({
       ok: false,
       code: "invalid_signature",
       message: "AIP request signature is invalid."
+    };
+  }
+
+  if (nonceStore && !nonceStore.checkAndStore(nonce, now.getTime())) {
+    return {
+      ok: false,
+      code: "invalid_signature",
+      message: "AIP nonce has already been used."
     };
   }
 

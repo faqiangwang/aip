@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, Cosmic-bar]
   pull_request:
-    branches: [main]
+    branches: [main, Cosmic-bar]
 
 jobs:
   conformance:
@@ -38,6 +38,9 @@ jobs:
         run: |
           node tests/conformance/import-smoke.mjs
           python3 tests/conformance/import_smoke.py
+
+      - name: Run production reference server smoke test
+        run: node tests/conformance/reference-node-server-smoke.mjs
 
       - name: Run release checks
         run: node tests/conformance/check-release.mjs

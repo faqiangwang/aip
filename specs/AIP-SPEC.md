@@ -390,8 +390,9 @@ POST /aip/v1/capabilities/negotiate
 HTTP requirements:
 
 - Production endpoints MUST use TLS.
-- Write endpoints MUST require authentication.
-- Write endpoints MUST require `Idempotency-Key`.
+- State-changing endpoints MUST require authentication.
+- State-changing endpoints MUST require `Idempotency-Key`.
+- Sensitive read endpoints such as task status SHOULD require authentication and signed headers.
 - Implementations MUST return structured errors.
 - Implementations SHOULD return `429` for rate limit violations.
 - Implementations SHOULD support request timeouts and deadline propagation.
@@ -606,4 +607,3 @@ A conforming AIP v0.1 implementation MUST pass tests for:
 - standard error responses.
 
 Implementations SHOULD publish a conformance report.
-

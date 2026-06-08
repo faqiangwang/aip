@@ -150,13 +150,6 @@ def verify_signed_request(
             "message": "AIP timestamp is outside the allowed window.",
         }
 
-    if nonce_store and not nonce_store.check_and_store(nonce):
-        return {
-            "ok": False,
-            "code": "invalid_signature",
-            "message": "AIP nonce has already been used.",
-        }
-
     valid = verify_signature(
         method=method,
         path=path,
@@ -172,6 +165,13 @@ def verify_signed_request(
             "ok": False,
             "code": "invalid_signature",
             "message": "AIP request signature is invalid.",
+        }
+
+    if nonce_store and not nonce_store.check_and_store(nonce):
+        return {
+            "ok": False,
+            "code": "invalid_signature",
+            "message": "AIP nonce has already been used.",
         }
 
     return {"ok": True}

@@ -1,0 +1,25 @@
+{
+  "aip_version": "0.1",
+  "agent_id": "agent_reference_node_production_001",
+  "name": "AIP Node Reference Server",
+  "description": "A production-oriented zero-dependency Node.js reference implementation for AIP v0.1.",
+  "capabilities": ["chat.text", "task.execute"],
+  "modalities": {
+    "input": ["text/plain", "application/json"],
+    "output": ["text/plain", "text/markdown", "application/json"]
+  },
+  "transports": [
+    {
+      "type": "https",
+      "endpoint": "http://127.0.0.1:8791/aip/v1"
+    }
+  ],
+  "auth": {
+    "schemes": ["bearer", "hmac-sha256"]
+  },
+  "metadata": {
+    "reference_implementation": true,
+    "runtime": "node"
+  }
+}
+

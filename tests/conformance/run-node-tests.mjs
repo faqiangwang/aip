@@ -306,6 +306,42 @@ function testSignedRequestVerification() {
   });
   assert.equal(badSignature.ok, false);
   assert.equal(badSignature.code, "invalid_signature");
+
+  const replaySafetyStore = new NonceStore();
+  const replaySafeHeaders = createSignedHeaders({
+    apiKey: "api_test",
+    keyId: "key_test",
+    secret: "secret_test",
+    method: "POST",
+    path: "/aip/v1/events",
+    rawBody,
+    timestamp: "2026-04-26T10:30:00Z",
+    nonce: "nonce_replay_safe"
+  });
+  const badSignatureWithStore = verifySignedRequest({
+    method: "POST",
+    path: "/aip/v1/events",
+    headers: {
+      ...replaySafeHeaders,
+      "X-AIP-Signature-256": "sha256=bad"
+    },
+    rawBody,
+    secret: "secret_test",
+    nonceStore: replaySafetyStore,
+    now: new Date("2026-04-26T10:30:01Z")
+  });
+  assert.equal(badSignatureWithStore.ok, false);
+
+  const goodAfterBadSignature = verifySignedRequest({
+    method: "POST",
+    path: "/aip/v1/events",
+    headers: replaySafeHeaders,
+    rawBody,
+    secret: "secret_test",
+    nonceStore: replaySafetyStore,
+    now: new Date("2026-04-26T10:30:02Z")
+  });
+  assert.equal(goodAfterBadSignature.ok, true);
 }
 
 function testSignedHeaders() {

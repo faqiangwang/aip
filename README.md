@@ -34,10 +34,12 @@ schemas/     JSON Schema definitions.
 openapi/     HTTP API definition.
 sdks/        JavaScript and Python SDK prototypes.
 examples/    Echo, Webhook, Research, Realtime, Reference Server, and multi-language demos.
+reference/   Production-oriented reference implementations.
 tests/       Conformance tests and fixtures.
 docs/        Developer documentation.
 releases/    Draft release notes.
 proposals/   AIP Enhancement Proposal template.
+Dockerfile   Container image for the Node reference server.
 ```
 
 ## Quickstart
@@ -55,6 +57,7 @@ node tests/conformance/run-node-tests.mjs
 python3 tests/conformance/run_python_tests.py
 node tests/conformance/import-smoke.mjs
 python3 tests/conformance/import_smoke.py
+node tests/conformance/reference-node-server-smoke.mjs
 node tests/conformance/check-artifacts.mjs
 node tests/conformance/check-release.mjs
 ```
@@ -64,8 +67,9 @@ Expected result:
 ```text
 JavaScript conformance: 16 passed, 0 failed
 Python conformance:     11 passed, 0 failed
-JavaScript imports:     16 passed, 0 failed
+JavaScript imports:     17 passed, 0 failed
 Python imports:         16 passed, 0 failed
+Reference Node smoke:   11 passed, 0 failed
 Artifact checks:        6 passed, 0 failed
 Release checks:         3 passed, 0 failed
 ```
@@ -134,7 +138,7 @@ Do not use demo credentials in production.
 
 ## HTTP Reference Server
 
-AIP includes a zero-dependency Node.js HTTP reference server.
+AIP includes a minimal zero-dependency Node.js HTTP reference server in `examples/reference-server`.
 
 Start the server:
 
@@ -167,6 +171,52 @@ The reference server demonstrates:
 - nonce replay protection
 - message handling
 - in-memory task creation, lookup, and cancellation
+
+## Production-Oriented Node Reference Server
+
+The stronger reference implementation lives in `reference/node-server`. It is still not production-certified, but it includes a deployable baseline:
+
+- signed task read/write routes
+- strict JSON request handling
+- schema validation
+- `Idempotency-Key` enforcement and replay
+- file-backed task state
+- append-only audit log
+- rate limiting
+- nonce replay protection
+- request/header/keep-alive timeouts
+- graceful shutdown
+- Dockerfile and Compose example
+- automated smoke test
+
+Run locally:
+
+```sh
+node reference/node-server/src/server.mjs
+```
+
+Run the signed smoke client:
+
+```sh
+node reference/node-server/smoke-client.mjs
+```
+
+Run the automated smoke test:
+
+```sh
+node tests/conformance/reference-node-server-smoke.mjs
+```
+
+Run with Docker Compose using environment-provided credentials:
+
+```sh
+export AIP_API_KEY="local_api_key_$(openssl rand -hex 16)"
+export AIP_KEY_ID="local_key"
+export AIP_SECRET="$(openssl rand -hex 32)"
+docker compose up --build
+```
+
+See [Production-Oriented Node Reference Server](docs/production-reference-server.md) and [Production Readiness](PRODUCTION_READINESS.md).
 
 ## Webhook Agent
 
@@ -380,9 +430,11 @@ Expected integration pattern:
 - [Compatibility](docs/compatibility.md)
 - [Realtime](docs/realtime.md)
 - [Reference Server](docs/reference-server.md)
+- [Production Reference Server](docs/production-reference-server.md)
 - [Conformance](docs/conformance.md)
 - [Security](docs/security.md)
 - [Release Readiness](docs/release-readiness.md)
+- [Production Readiness](PRODUCTION_READINESS.md)
 - [FAQ](docs/faq.md)
 - [Roadmap](ROADMAP.md)
 - [v0.1.0-draft Release Notes](releases/v0.1.0-draft.md)
@@ -412,7 +464,8 @@ Known limitations:
 - SDKs are prototypes.
 - WebSocket support currently includes frame utilities, not a full server.
 - SSE and message queue transports are specified but not implemented.
-- JSON Schema validation uses a zero-dependency subset validator in tests.
+- JSON Schema validation uses a zero-dependency subset validator in tests and the reference server.
+- The production-oriented reference server still uses local file storage and in-memory nonce/rate-limit state.
 - npm and Python package publishing smoke tests are not included.
 - No independent security audit has been completed.
 - No legal compliance certification is provided.

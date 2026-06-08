@@ -40,9 +40,9 @@ sequenceDiagram
   Platform->>Client: Result, stream, or async status
 ```
 
-## Reference Server
+## Reference Servers
 
-The reference server demonstrates:
+The minimal reference server in `examples/reference-server` demonstrates:
 
 - Agent Card discovery
 - signed HTTP request verification
@@ -52,6 +52,20 @@ The reference server demonstrates:
 - task cancellation
 
 It is intentionally minimal and in-memory.
+
+The production-oriented reference server in `reference/node-server` adds:
+
+- signed task reads
+- idempotent replay for signed POST routes
+- file-backed task state
+- append-only audit logs
+- request size limits
+- stricter JSON request handling
+- server timeouts
+- graceful shutdown
+- Docker deployment files
+
+It is a stronger implementation baseline, but it is still not production-certified.
 
 ## Security Boundary
 
@@ -73,4 +87,3 @@ Model/tool execution should:
 - apply policy
 - restrict secrets
 - require approval for high-impact actions
-

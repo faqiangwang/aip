@@ -11,6 +11,7 @@ node tests/conformance/run-node-tests.mjs
 python3 tests/conformance/run_python_tests.py
 node tests/conformance/import-smoke.mjs
 python3 tests/conformance/import_smoke.py
+node tests/conformance/reference-node-server-smoke.mjs
 node tests/conformance/check-artifacts.mjs
 node tests/conformance/check-release.mjs
 ```
@@ -26,6 +27,8 @@ node tests/conformance/check-release.mjs
 - Compliance docs are current.
 - Changelog is updated.
 - Release notes are prepared.
+- Production readiness documentation is current.
+- Docker deployment example is current.
 
 ## SDKs
 
@@ -42,7 +45,8 @@ node tests/conformance/check-release.mjs
 - task state transitions are tested.
 - signing and verification are tested.
 - replay protection is tested.
-- reference server smoke test passes when local networking is available.
+- minimal reference server smoke test passes when run manually.
+- production-oriented reference server smoke test passes in CI.
 
 ## Release Notes
 

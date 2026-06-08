@@ -33,7 +33,7 @@ GET  /aip/v1/tasks/{task_id}
 POST /aip/v1/tasks/{task_id}/cancel
 ```
 
-Write endpoints MUST require authentication and SHOULD require signed headers.
+State-changing endpoints MUST require authentication and SHOULD require signed headers. Sensitive read endpoints, including task status reads, SHOULD require authentication and SHOULD use signed headers when they expose workflow metadata.
 
 ## 3. Webhook
 
@@ -153,4 +153,3 @@ Queue implementations MUST define:
 - idempotency behavior
 
 AIP v0.1 assumes at-least-once queue delivery.
-

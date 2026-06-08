@@ -22,3 +22,7 @@ export {
   decodeEventFrame,
   encodeEventFrame
 } from "./realtime.js";
+export {
+  createSchemaValidator,
+  SchemaValidationError
+} from "./schema-validator.js";

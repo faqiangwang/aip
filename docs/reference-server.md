@@ -1,6 +1,8 @@
-# Reference Server
+# Minimal Reference Server
 
-The reference server is a zero-dependency local HTTP implementation of core AIP v0.1 routes.
+The minimal reference server in `examples/reference-server` is a zero-dependency local HTTP implementation of core AIP v0.1 routes. It is designed for quick protocol learning.
+
+For a stronger deployable baseline, use `reference/node-server` and read [Production-Oriented Node Reference Server](production-reference-server.md).
 
 ## Routes
 
@@ -50,3 +52,29 @@ These defaults are for local development only.
 
 State is in-memory and resets when the process exits.
 
+## Production-Oriented Alternative
+
+`reference/node-server` adds:
+
+- signed task read routes
+- idempotent replay for signed POST routes
+- JSON file task persistence
+- append-only audit log
+- request body limits
+- stricter JSON/content-type handling
+- server timeouts
+- Dockerfile and Compose example
+- automated smoke test
+
+Run:
+
+```sh
+node reference/node-server/src/server.mjs
+node reference/node-server/smoke-client.mjs
+```
+
+Automated smoke:
+
+```sh
+node tests/conformance/reference-node-server-smoke.mjs
+```

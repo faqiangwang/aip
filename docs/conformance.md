@@ -27,6 +27,7 @@ Current test coverage:
 - OpenAPI draft structure
 - SDK packaging metadata
 - SDK import smoke tests
+- production-oriented reference server smoke test
 - release readiness checks
 - schema fixtures for valid and invalid examples
 
@@ -37,6 +38,7 @@ node tests/conformance/run-node-tests.mjs
 python3 tests/conformance/run_python_tests.py
 node tests/conformance/import-smoke.mjs
 python3 tests/conformance/import_smoke.py
+node tests/conformance/reference-node-server-smoke.mjs
 node tests/conformance/check-artifacts.mjs
 node tests/conformance/check-release.mjs
 ```
